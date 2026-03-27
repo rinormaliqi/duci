@@ -1,0 +1,98 @@
+.scene {
+  width: 100%; height: 100vh; background: var(--linen);
+  display: flex; flex-direction: column;
+  overflow: hidden; padding-top: 80px;
+}
+
+/* Header */
+.header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 20px 48px 24px; flex-shrink: 0;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+.header.entered { opacity: 1; transform: translateY(0); }
+.headerLeft {}
+.label { font-size: 0.62rem; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+.title { font-size: clamp(2rem, 3.5vw, 3.2rem); color: var(--ink); line-height: 1.05; }
+.title em { font-style: italic; color: var(--terra); }
+.headerNote { max-width: 260px; font-size: 0.78rem; line-height: 1.8; color: var(--muted); text-align: right; }
+
+/* Strip */
+.strip {
+  flex: 1; display: flex; gap: 14px; align-items: center;
+  padding: 0 48px; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  cursor: grab; user-select: none;
+  opacity: 0; transition: opacity 0.7s var(--ease) 0.12s;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip.entered { opacity: 1; }
+.strip.grabbing { cursor: grabbing; }
+
+/* Card */
+.card {
+  flex: 0 0 300px; height: calc(100% - 8px);
+  display: flex; flex-direction: column; gap: 14px; flex-shrink: 0;
+  transition: transform 0.4s var(--ease);
+}
+.card:hover { transform: translateY(-5px); }
+
+.cardImg {
+  flex: 1; position: relative; overflow: hidden;
+  border-radius: 2px;
+  /* Uses background from data — replace with <img> for real photos */
+}
+.cardOverlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(30,23,18,0.65) 0%, rgba(30,23,18,0.05) 50%, transparent 100%);
+  transition: background 0.4s ease;
+}
+.cardOverlay.hov {
+  background: linear-gradient(to top, rgba(30,23,18,0.8) 0%, rgba(30,23,18,0.15) 55%, transparent 100%);
+}
+
+/* Corner marks */
+.cTL,.cTLv,.cBR,.cBRv {
+  position: absolute; background: var(--terra); opacity: 0;
+  transition: opacity 0.3s ease, width 0.35s var(--ease), height 0.35s var(--ease);
+}
+.cTL  { top: 14px; left: 14px; height: 1px; width: 0; }
+.cTLv { top: 14px; left: 14px; width: 1px; height: 0; }
+.cBR  { bottom: 14px; right: 14px; height: 1px; width: 0; }
+.cBRv { bottom: 14px; right: 14px; width: 1px; height: 0; }
+.cTL.show,.cBR.show   { opacity: 0.7; width: 44px; }
+.cTLv.show,.cBRv.show { opacity: 0.7; height: 44px; }
+
+/* Caption */
+.caption {
+  flex-shrink: 0; display: flex; flex-direction: column; gap: 3px;
+  transform: translateY(4px); transition: transform 0.35s var(--ease);
+}
+.caption.hov { transform: translateY(0); }
+.captionCat {
+  font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra);
+}
+.captionLabel { font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
+
+/* Hint */
+.hint {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 14px 48px 16px; flex-shrink: 0;
+  font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted-2);
+  opacity: 0; transition: opacity 0.7s var(--ease) 0.3s;
+}
+.hint.entered { opacity: 1; }
+.hint span { display: block; width: 28px; height: 1px; background: var(--border-t); }
+
+@media (max-width: 860px) {
+  .scene { padding-top: 70px; }
+  .header { padding: 12px 24px 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .headerNote { text-align: left; max-width: 100%; }
+  .strip { padding: 0 24px; }
+  .card { flex: 0 0 240px; }
+  .hint { padding: 10px 24px 14px; }
+}
+@media (max-width: 480px) {
+  .card { flex: 0 0 200px; }
+}

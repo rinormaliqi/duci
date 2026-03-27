@@ -1,0 +1,60 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --linen:      #f2ece0;      /* main bg — bleached warm linen */
+  --linen-2:    #ebe3d3;      /* slightly deeper */
+  --linen-3:    #e2d8c4;      /* card / section accent */
+  --terra:      #c4694a;      /* terracotta accent */
+  --terra-dim:  rgba(196,105,74,0.12);
+  --terra-2:    #a85538;      /* deeper terracotta */
+  --stone:      #8c7b68;      /* warm stone / muted text */
+  --ink:        #1e1712;      /* near-black warm */
+  --ink-2:      #2e2318;      /* dark warm brown */
+
+  --border:     rgba(30,23,18,0.1);
+  --border-t:   rgba(196,105,74,0.2);
+  --muted:      rgba(30,23,18,0.5);
+  --muted-2:    rgba(30,23,18,0.32);
+  --muted-3:    rgba(30,23,18,0.15);
+
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans:  'DM Sans', sans-serif;
+
+  --ease:       cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sharp: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html, body {
+  height: 100%; width: 100%;
+  overflow: hidden;           /* SceneRouter owns all scroll */
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--linen);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1;
+}
+
+/* Scrollbar for scrollable scenes */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--terra); border-radius: 2px; }
+
+::selection { background: var(--terra); color: var(--linen); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* mobile: restore cursor */
+@media (max-width: 768px) {
+  body { cursor: auto; }
+}

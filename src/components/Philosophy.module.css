@@ -1,0 +1,95 @@
+.scene {
+  width: 100%; height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  overflow: hidden; background: var(--linen-2);
+}
+
+/* Left image half */
+.imgHalf {
+  position: relative; overflow: hidden;
+  opacity: 0; transform: translateX(-16px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+.imgHalf.entered { opacity: 1; transform: translateX(0); }
+
+.imgFill {
+  position: absolute; inset: 0;
+  /* Replace with real atmospheric photo:
+     background-image: url('/images/philosophy.jpg');
+     background-size: cover; background-position: center; */
+  background: linear-gradient(160deg, #d4b090 0%, #9a6a48 30%, #5c3828 65%, #2e1c10 100%);
+}
+.imgOverlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(30,23,18,0.15) 0%, rgba(30,23,18,0.55) 100%);
+}
+
+.bgQuote {
+  position: absolute; bottom: 52px; left: 36px; right: 36px;
+  font-family: var(--font-serif); font-style: italic;
+  font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 400;
+  color: rgba(242,236,224,0.85); line-height: 1.6;
+  border-left: 2px solid var(--terra); padding-left: 20px;
+}
+
+/* Right text half */
+.textHalf {
+  padding: 80px 52px 60px 52px; overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: center;
+  opacity: 0; transform: translateX(16px);
+  transition: opacity 0.85s var(--ease) 0.12s, transform 0.85s var(--ease) 0.12s;
+}
+.textHalf.entered { opacity: 1; transform: translateX(0); }
+
+.label {
+  font-size: 0.62rem; font-weight: 400; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--terra); margin-bottom: 16px;
+}
+.title {
+  font-size: clamp(2rem, 3.2vw, 3rem); color: var(--ink);
+  margin-bottom: 20px; line-height: 1.1;
+}
+.title em { font-style: italic; color: var(--terra); }
+.intro {
+  font-size: 0.88rem; line-height: 1.85; color: var(--muted);
+  margin-bottom: 44px; max-width: 380px;
+}
+
+/* Pillars */
+.pillars { display: flex; flex-direction: column; gap: 0; margin-bottom: 36px; }
+.pillar {
+  display: flex; gap: 20px; padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.6s var(--ease) var(--d, 0.3s), transform 0.6s var(--ease) var(--d, 0.3s);
+}
+.textHalf.entered .pillar { opacity: 1; transform: translateY(0); }
+.pillar::before {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  height: 1px; width: 0; background: var(--terra);
+  transition: width 0.4s var(--ease);
+}
+.pillar:hover::before { width: 100%; }
+
+.pillarNum {
+  font-family: var(--font-serif); font-size: 0.82rem;
+  color: var(--terra); opacity: 0.6; flex-shrink: 0; padding-top: 1px;
+}
+.pillarTitle {
+  font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400;
+  color: var(--ink); margin-bottom: 8px;
+}
+.pillarBody { font-size: 0.8rem; line-height: 1.85; color: var(--muted); }
+
+.attrib {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 0.78rem; color: var(--muted-2);
+}
+
+@media (max-width: 860px) {
+  .scene { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+  .imgHalf { height: 42vh; }
+  .bgQuote { font-size: 0.9rem; bottom: 28px; left: 24px; right: 24px; }
+  .textHalf { padding: 40px 24px 56px; justify-content: flex-start; }
+}

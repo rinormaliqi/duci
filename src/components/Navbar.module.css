@@ -1,0 +1,54 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 48px;
+  transition: padding 0.4s var(--ease), background 0.4s ease, border-color 0.4s ease;
+}
+.nav.scrolled {
+  padding: 16px 48px;
+  background: rgba(242,236,224,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: var(--font-serif); font-size: 1rem; font-weight: 400;
+  color: var(--ink); background: none; border: none; cursor: none;
+  letter-spacing: 0.03em; transition: opacity 0.3s; padding: 0;
+}
+.logo span { color: var(--terra); }
+.logo:hover { opacity: 0.65; }
+.links { display: flex; gap: 36px; list-style: none; }
+.link {
+  background: none; border: none; cursor: none;
+  font-family: var(--font-sans); font-size: 0.7rem; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  padding: 4px 0; position: relative; transition: color 0.3s;
+}
+.link::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 1px; background: var(--terra);
+  transition: width 0.3s var(--ease);
+}
+.link:hover { color: var(--ink); }
+.link.active { color: var(--ink); }
+.link.active::after, .link:hover::after { width: 100%; }
+
+.burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: none; padding: 6px; }
+.burger span { display: block; width: 22px; height: 1px; background: var(--ink); transition: transform 0.3s, opacity 0.3s; transform-origin: center; }
+.burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .nav { padding: 20px 24px; }
+  .nav.scrolled { padding: 14px 24px; }
+  .burger { display: flex; }
+  .links {
+    position: fixed; inset: 0; background: var(--linen);
+    flex-direction: column; justify-content: center; align-items: center;
+    gap: 28px; opacity: 0; pointer-events: none;
+    transition: opacity 0.35s var(--ease);
+  }
+  .links.open { opacity: 1; pointer-events: all; }
+  .link { font-size: 1rem; color: var(--ink); }
+}
